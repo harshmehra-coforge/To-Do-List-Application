@@ -502,6 +502,7 @@ function addItem(e) {
     isDescritionPresent
   );
   saveTasksToLocalStorage();
+  updateProgressBar();
 
   //clearing form fields after 'add' button
   document.getElementById("dueDate").value = "";
@@ -556,6 +557,7 @@ function handleItemClick(e) {
       tasksCheck();
       displaySuccessMessage("Task deleted successfully !!!");
       saveTasksToLocalStorage();
+      updateProgressBar();
       confirmYesButton.removeEventListener("click", handleYesClick);
       confirmNoButton.removeEventListener("click", handleNoClick);
       confirmCancelButton.removeEventListener("click", handleCancelClick);
@@ -601,6 +603,7 @@ function markAsComplete(e) {
     li.dataset.originalClassList = li.className;
     li.classList.toggle("task-completed");
   }
+  updateProgressBar();
 }
 
 // message box for success
@@ -696,6 +699,7 @@ function loadTasksFromLocalStorage() {
     tasks.forEach((task) => {
       displayTask(task);
     });
+    updateProgressBar();
   }
 }
 
@@ -750,6 +754,7 @@ function clearAllTasks() {
       tasksHeading.classList.add("hidden");
       searchBar.classList.add("hidden");
       localStorage.clear();
+      updateProgressBar();
 
       // saveTasksToLocalStorage();
     });
@@ -910,6 +915,34 @@ function createNewTask(
 
   taskList.appendChild(li);
   displayTaskDetails(li);
+}
+
+// Function to update the progress bar
+function updateProgressBar() {
+  const total = document.querySelectorAll('#taskList .list-group-item').length;
+  const completed = document.querySelectorAll('#taskList li.task-completed').length;
+  const container = document.getElementById('progress-container');
+  const bar = document.getElementById('progress-bar');
+  const label = document.getElementById('progress-label');
+
+  if (total === 0) {
+    container.style.display = 'none';
+    return;
+  }
+
+  const pct = Math.round((completed / total) * 100);
+  container.style.display = 'block';
+  bar.style.width = pct + '%';
+  bar.setAttribute('aria-valuenow', pct);
+
+  if (pct === 100) {
+    bar.classList.add('bg-success');
+    bar.classList.remove('bg-primary');
+    label.textContent = 'All done! 🎉';
+  } else {
+    bar.classList.remove('bg-success');
+    label.textContent = completed + ' of ' + total + ' tasks completed (' + pct + '%)';
+  }
 }
 
 // Function to hide preloader
