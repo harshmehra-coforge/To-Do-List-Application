@@ -183,6 +183,16 @@
 </div>
 
 
+        <!-- Progress Bar -->
+        <div id="progress-container" style="display:none;" class="mb-3 px-3">
+          <p id="progress-label" class="text-center mb-1 font-weight-bold"></p>
+          <div class="progress" style="height: 20px;">
+            <div id="progress-bar" class="progress-bar progress-bar-striped" role="progressbar"
+                 style="width: 0%; transition: width 0.4s ease;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            </div>
+          </div>
+        </div>
+
         <!--Dynamic Task list-->
         <form id="newTaskForm" class="mt-3">
           <ul class="list-group " id="taskList"></ul>
